@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f4ecd9">
+<meta name="color-scheme" content="light">
+<title>回文帖（Kaibun-chō）— 鏡ことばの帖</title>
+<meta name="description" content="前から読んでも後ろから読んでも同じ回文を作って集める帖。鏡の対照表示、注文帖、今日のお題、位つき。">
+<style>
+:root{--paper:#f4ecd9;--surface:#fffaf0;--ink:#26324a;--muted:#5d6577;--shu:#b33a2b;--ai:#2c4a73;--kin:#a97b1e;--line:#d8c9a8;--ok:#276749;--bad:#b33a2b;--radius:16px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Hiragino Mincho ProN","Yu Mincho",serif;line-height:1.65}
+a{color:var(--ai)}
+.skip{position:absolute;left:-9999px}.skip:focus{left:8px;top:8px;background:var(--surface);padding:12px;z-index:5}
+header,main,footer{max-width:980px;margin:auto;padding:20px}
+header{padding-top:34px}
+.eyebrow{color:var(--shu);font-weight:700;letter-spacing:.12em;font-size:.85rem}
+h1{font-size:clamp(2.2rem,7vw,4rem);line-height:1.1;margin:.15em 0}
+.lede{max-width:42em;color:var(--muted)}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:8px 14px;min-height:48px}
+.stat b{font-size:1.25rem;font-variant-numeric:tabular-nums}
+section{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px;margin:18px 0;box-shadow:0 2px 0 #e5d8ba}
+h2{margin:.1em 0 .6em;font-size:1.45rem}
+label{font-weight:700;display:block;margin-bottom:6px}
+input[type=text],textarea{width:100%;font:inherit;font-size:16px;padding:12px;border:2px solid var(--ai);border-radius:12px;background:#fff;color:var(--ink)}
+textarea{min-height:84px}
+button,.btn{min-height:48px;padding:10px 18px;border-radius:999px;border:2px solid var(--ai);background:var(--ai);color:#fff;font:inherit;font-weight:700;cursor:pointer}
+button.secondary{background:transparent;color:var(--ai)}
+button:disabled{opacity:.45;cursor:not-allowed}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--kin);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+.mirror{margin:22px 0 8px;text-align:center;overflow-x:auto;padding:10px 4px}
+.chars{display:inline-flex;gap:6px;align-items:stretch}
+.ch{width:52px;height:64px;display:grid;place-items:center;font-size:1.9rem;background:#fff;border:2px solid var(--line);border-radius:10px;position:relative}
+.ch.ok{border-color:var(--ok);background:#eef7f0}
+.ch.ng{border-color:var(--bad);background:#fbeeec}
+.ch.center{border-color:var(--kin);background:#fdf3d7}
+.ch small{position:absolute;bottom:2px;font-size:.62rem;color:var(--muted)}
+.verdict{font-size:1.15rem;font-weight:700;text-align:center;min-height:1.8em}
+.verdict.ok{color:var(--ok)}.verdict.ng{color:var(--bad)}
+.hint{color:var(--muted);font-size:.95rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.quest{border:1px solid var(--line);border-radius:12px;padding:12px;background:#fff}
+.quest.done{border-color:var(--ok);background:#eef7f0}
+.quest b{display:block}
+.shelf{display:grid;gap:10px}
+.item{display:flex;gap:10px;align-items:center;justify-content:space-between;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff;flex-wrap:wrap}
+.item .phrase{font-size:1.2rem;font-weight:700;overflow-wrap:anywhere}
+.meta{color:var(--muted);font-size:.9rem}
+.empty{border:1px dashed var(--line);border-radius:12px;padding:18px;color:var(--muted)}
+.toast{position:fixed;left:50%;bottom:76px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 18px;border-radius:999px;max-width:92vw;text-align:center;z-index:9}
+[hidden]{display:none!important}
+footer a{display:inline-flex;align-items:center;min-height:48px}
+@media(max-width:560px){header,main,footer{padding:14px}section{padding:16px}.ch{width:44px;height:58px;font-size:1.55rem}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">本文へ</a>
+<header>
+<div class="eyebrow">鏡ことば・言葉遊び</div>
+<h1>回文帖</h1>
+<p class="lede">前から読んでも、後ろから読んでも同じことば。書いた文字は鏡の向かい側と照らし合わされ、そろった対は緑、ずれた対は朱で示されます。注文を満たし、今日のお題を刻み、回文の棚を育ててください。</p>
+<div class="stats" aria-label="記録">
+<div class="stat">位 <b id="rank">見習い</b></div>
+<div class="stat">棚 <b id="shelfCount">0</b> 件</div>
+<div class="stat">注文 <b id="questCount">0/8</b></div>
+<div class="stat">今日の連続 <b id="streak">0</b> 日</div>
+</div>
+</header>
+<main id="main">
+<section aria-labelledby="makeH">
+<h2 id="makeH">ことばを鏡にかける</h2>
+<label for="phrase">回文の候補（ひらがな・カタカナ）</label>
+<input id="phrase" type="text" autocomplete="off" placeholder="例：たけやぶやけた" maxlength="60">
+<div class="mirror" aria-hidden="true"><div class="chars" id="chars"></div></div>
+<p class="verdict" id="verdict" role="status"></p>
+<p class="hint">空白と句読点は除いて比べます。カタカナはひらがなに直します。「づ」と「ず」のような近い音は別の文字として扱います。</p>
+<div class="row">
+<button id="saveBtn" type="button">棚に収める</button>
+<button id="clearBtn" class="secondary" type="button">消す</button>
+<button id="exampleBtn" class="secondary" type="button">見本を出す</button>
+</div>
+</section>
+
+<section aria-labelledby="mirrorH">
+<h2 id="mirrorH">鏡で作る</h2>
+<p class="hint">左半分と真ん中の一文字を決めると、右半分は鏡写しで自動的に決まります。意味の通ることばにできるかが腕の見せどころです。</p>
+<div class="grid">
+<div><label for="leftHalf">左半分</label><input id="leftHalf" type="text" autocomplete="off" placeholder="例：わたしま" maxlength="20"></div>
+<div><label for="centerChar">真ん中（空でも可）</label><input id="centerChar" type="text" autocomplete="off" placeholder="例：け" maxlength="2"></div>
+</div>
+<p class="verdict" id="mirrorOut" role="status"></p>
+<div class="row"><button id="useMirrorBtn" type="button">このことばを鏡にかける</button></div>
+</section>
+
+<section aria-labelledby="dailyH">
+<h2 id="dailyH">今日のお題</h2>
+<p id="dailyText"></p>
+<p class="hint" id="dailyState"></p>
+</section>
+
+<section aria-labelledby="questH">
+<h2 id="questH">注文帖</h2>
+<div class="grid" id="quests"></div>
+</section>
+
+<section aria-labelledby="shelfH">
+<h2 id="shelfH">回文の棚</h2>
+<div id="shelf" class="shelf"></div>
+<div class="row">
+<button id="copyBtn" class="secondary" type="button">記録をコピー</button>
+<button id="exportBtn" class="secondary" type="button">JSONを書き出す</button>
+<button id="undoBtn" class="secondary" type="button" hidden>削除を取り消す</button>
+</div>
+<label for="importText" style="margin-top:16px">JSONを読み込む（棚へ統合）</label>
+<textarea id="importText" placeholder="書き出したJSONを貼る"></textarea>
+<div class="row"><button id="importBtn" class="secondary" type="button">読み込む</button></div>
+</section>
+</main>
+<footer><a href="https://studysaltmuse.github.io/">工房ハブへ戻る</a></footer>
+<div class="toast" id="toast" hidden role="status"></div>
+<script>
+"use strict";
+const KEY="kaibun-cho-v1";
+const EXAMPLES=["たけやぶやけた","しんぶんし","わたしまけましたわ","よのなかねかおかねかなのよ","だんすがすんだ"];
+const ANIMALS=["ねこ","いぬ","とり","さかな","うま","しか","くま","たぬき","きつね","うさぎ"];
+const COLORS=["あか","あお","しろ","くろ","みどり","むらさき","きいろ","もも"];
+const QUESTS=[
+ {id:"first",name:"はじめの一句",desc:"3文字以上の回文を棚に収める",test:s=>s.some(x=>len(x)>=3)},
+ {id:"five",name:"五文字の鏡",desc:"5文字以上の回文を収める",test:s=>s.some(x=>len(x)>=5)},
+ {id:"seven",name:"七文字の鏡",desc:"7文字以上の回文を収める",test:s=>s.some(x=>len(x)>=7)},
+ {id:"nine",name:"九文字の鏡",desc:"9文字以上の回文を収める",test:s=>s.some(x=>len(x)>=9)},
+ {id:"animal",name:"生き物を呼ぶ",desc:"動物の名を含む回文を収める",test:s=>s.some(x=>ANIMALS.some(a=>norm(x).includes(a)))},
+ {id:"color",name:"色を映す",desc:"色の名を含む回文を収める",test:s=>s.some(x=>COLORS.some(a=>norm(x).includes(a)))},
+ {id:"three",name:"三句の棚",desc:"回文を3件集める",test:s=>s.length>=3},
+ {id:"ten",name:"十句の棚",desc:"回文を10件集める",test:s=>s.length>=10}
+];
+const RANKS=["見習い","鏡磨き","ことば拾い","回文職人","鏡の主","回文帖の主"];
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function norm(s){return String(s||"").replace(/[\s　、。・,.!?！？「」『』]/g,"").replace(/[\u30a1-\u30f6]/g,c=>String.fromCharCode(c.charCodeAt(0)-0x60));}
+function chars(s){return Array.from(norm(s));}
+function len(s){return chars(s).length;}
+function isPalindrome(s){const a=chars(s);return a.length>=3&&a.every((c,i)=>c===a[a.length-1-i]);}
+function pairs(s){const a=chars(s);return a.map((c,i)=>({c,ok:c===a[a.length-1-i],center:a.length%2===1&&i===(a.length-1)/2}));}
+function mirrorMake(left,center){const l=chars(left),c=chars(center).slice(0,1);return l.join("")+c.join("")+l.slice().reverse().join("");}
+function localDate(d){d=d||new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
+function validDate(s){if(!/^\d{4}-\d{2}-\d{2}$/.test(s))return false;const[y,m,d]=s.split("-").map(Number);const dt=new Date(y,m-1,d);return dt.getFullYear()===y&&dt.getMonth()===m-1&&dt.getDate()===d&&s<=localDate();}
+function dailyFor(dateStr){let h=0;for(const c of dateStr)h=(h*31+c.codePointAt(0))>>>0;const starts=["あ","か","さ","た","な","は","ま","や","ら","わ"];return{start:starts[h%starts.length],minLen:[5,7,9][Math.floor(h/10)%3]};}
+function dailyMet(phrase,dateStr){const d=dailyFor(dateStr),n=norm(phrase);return isPalindrome(n)&&n.startsWith(d.start)&&len(n)>=d.minLen;}
+function streakOf(dates,today){const set=new Set(dates);let cur=new Date(today+"T00:00:00");if(!set.has(localDate(cur)))cur.setDate(cur.getDate()-1);let n=0;while(set.has(localDate(cur))){n++;cur.setDate(cur.getDate()-1);}return n;}
+function rankFor(done){const t=[0,2,4,5,7,8];let i=0;t.forEach((v,j)=>{if(done>=v)i=j;});return RANKS[i];}
+function sanitize(raw){
+ const out={shelf:[],dailyDates:[]};
+ if(!raw||typeof raw!=="object")return out;
+ if(Array.isArray(raw.shelf)){const seen=new Set();for(const x of raw.shelf){if(typeof x!=="string")continue;const n=norm(x);if(!isPalindrome(n)||seen.has(n)||n.length>60)continue;seen.add(n);out.shelf.push(n);if(out.shelf.length>=100)break;}}
+ if(Array.isArray(raw.dailyDates)){out.dailyDates=[...new Set(raw.dailyDates.filter(x=>typeof x==="string"&&validDate(x)))].sort().slice(-366);}
+ return out;
+}
+if(typeof document!=="undefined"){
+ let state=sanitize(null),undo=null,exampleIdx=0;
+ const $=id=>document.getElementById(id);
+ try{state=sanitize(JSON.parse(localStorage.getItem(KEY)||"null"));}catch(e){state=sanitize(null);}
+ function save(){try{localStorage.setItem(KEY,JSON.stringify(state));return true;}catch(e){toast("保存できませんでした。ブラウザの保存容量を確認してください。");return false;}}
+ let toastTimer=null;
+ function toast(msg){const t=$("toast");t.textContent=msg;t.hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.hidden=true,3200);}
+ function render(){
+  const phrase=$("phrase").value,a=chars(phrase),ps=pairs(phrase);
+  $("chars").innerHTML=ps.map((p,i)=>'<span class="ch '+(p.center?"center":p.ok?"ok":"ng")+'">'+esc(p.c)+'<small>'+(i+1)+'</small></span>').join("")||'<span class="hint">文字を入れると鏡に映ります</span>';
+  const v=$("verdict");
+  if(a.length===0){v.textContent="";v.className="verdict";}
+  else if(isPalindrome(phrase)){v.textContent="回文です（"+a.length+"文字）。棚に収められます。";v.className="verdict ok";}
+  else if(a.length<3){v.textContent="あと"+(3-a.length)+"文字で回文の候補になります。";v.className="verdict";}
+  else{const bad=ps.findIndex(p=>!p.ok);v.textContent=(bad+1)+"文字目と"+(a.length-bad)+"文字目がずれています。";v.className="verdict ng";}
+  $("saveBtn").disabled=!isPalindrome(phrase);
+  const made=mirrorMake($("leftHalf").value,$("centerChar").value);
+  $("mirrorOut").textContent=made?("鏡写し："+made+"（"+len(made)+"文字）"):"";
+  $("useMirrorBtn").disabled=len(made)<3;
+  const done=QUESTS.filter(q=>q.test(state.shelf));
+  $("rank").textContent=rankFor(done.length);
+  $("shelfCount").textContent=state.shelf.length;
+  $("questCount").textContent=done.length+"/8";
+  $("streak").textContent=streakOf(state.dailyDates,localDate());
+  const today=localDate(),d=dailyFor(today);
+  $("dailyText").textContent="「"+d.start+"」で始まる"+d.minLen+"文字以上の回文を棚に収める（回文なので「"+d.start+"」で終わります）。";
+  $("dailyState").textContent=state.dailyDates.includes(today)?"今日のお題は達成済みです。":"まだ達成していません。棚に収めた時点で刻まれます。";
+  $("quests").innerHTML=QUESTS.map(q=>{const ok=q.test(state.shelf);return '<div class="quest'+(ok?" done":"")+'"><b>'+(ok?"✓ ":"")+q.name+'</b><span class="meta">'+q.desc+'</span></div>';}).join("");
+  $("shelf").innerHTML=state.shelf.length?state.shelf.map((x,i)=>'<div class="item"><span class="phrase">'+esc(x)+'</span><span class="meta">'+len(x)+'文字</span><button class="secondary" type="button" data-del="'+i+'" aria-label="'+esc(x)+'を棚から外す">外す</button></div>').join(""):'<div class="empty">棚はまだ空です。見本を出して仕組みを確かめ、自分の回文を収めてください。</div>';
+  document.querySelectorAll("[data-del]").forEach(b=>b.addEventListener("click",()=>{
+   const i=Number(b.dataset.del);undo=state.shelf[i];state.shelf.splice(i,1);
+   if(save()){$("undoBtn").hidden=false;toast("棚から外しました。");}render();
+  }));
+ }
+ $("phrase").addEventListener("input",render);
+ $("leftHalf").addEventListener("input",render);
+ $("centerChar").addEventListener("input",render);
+ $("clearBtn").addEventListener("click",()=>{$("phrase").value="";render();$("phrase").focus();});
+ $("exampleBtn").addEventListener("click",()=>{$("phrase").value=EXAMPLES[exampleIdx++%EXAMPLES.length];render();});
+ $("useMirrorBtn").addEventListener("click",()=>{$("phrase").value=mirrorMake($("leftHalf").value,$("centerChar").value);render();$("phrase").focus();});
+ $("saveBtn").addEventListener("click",()=>{
+  const n=norm($("phrase").value);
+  if(!isPalindrome(n)){toast("回文になっていません。");return;}
+  if(state.shelf.includes(n)){toast("その回文はもう棚にあります。");return;}
+  state.shelf.unshift(n);
+  const today=localDate();let daily=false;
+  if(dailyMet(n,today)&&!state.dailyDates.includes(today)){state.dailyDates.push(today);daily=true;}
+  if(save())toast(daily?"棚に収め、今日のお題も達成しました。":"棚に収めました。");
+  render();
+ });
+ $("undoBtn").addEventListener("click",()=>{if(undo&&!state.shelf.includes(undo))state.shelf.unshift(undo);undo=null;$("undoBtn").hidden=true;save();render();});
+ $("copyBtn").addEventListener("click",async()=>{
+  const done=QUESTS.filter(q=>q.test(state.shelf)).length;
+  const text="回文帖：位「"+rankFor(done)+"」棚"+state.shelf.length+"件、注文"+done+"/8、今日の連続"+streakOf(state.dailyDates,localDate())+"日\n"+state.shelf.join("\n");
+  try{await navigator.clipboard.writeText(text);toast("記録をコピーしました。");}catch(e){toast("コピーできませんでした。");}
+ });
+ $("exportBtn").addEventListener("click",async()=>{
+  try{await navigator.clipboard.writeText(JSON.stringify(state,null,2));toast("JSONをコピーしました。");}catch(e){$("importText").value=JSON.stringify(state,null,2);toast("JSONを下の欄に出しました。");}
+ });
+ $("importBtn").addEventListener("click",()=>{
+  let parsed;try{parsed=JSON.parse($("importText").value);}catch(e){toast("JSONとして読めませんでした。");return;}
+  const inc=sanitize(parsed);let added=0;
+  for(const x of inc.shelf)if(!state.shelf.includes(x)){state.shelf.push(x);added++;}
+  state.dailyDates=[...new Set([...state.dailyDates,...inc.dailyDates])].sort();
+  if(save())toast(added+"件を棚へ統合しました。");
+  render();
+ });
+ render();
+}
+</script>
+<script src="https://studysaltmuse.github.io/rating.js" defer></script>
+</body>
+</html>
